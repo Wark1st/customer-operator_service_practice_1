@@ -1,0 +1,21 @@
+{
+  "name": "@practice-project/backend",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "ts-node-dev --rs ./src/index.ts",
+    "build": "rimraf ./dist && tsc --build",
+    "start": "node ./dist/index.ts"
+  },
+  "dependencies": {
+    "@trpc/server": "^10.45.2",
+    "@types/node": "^22.13.5",
+    "express": "^4.21.2",
+    "node": "^18.20.7",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0"
+  }
+}
