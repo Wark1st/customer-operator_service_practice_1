@@ -14,9 +14,13 @@
     "@tanstack/react-query": "^4.36.1",
     "@trpc/client": "^10.45.2",
     "@trpc/react-query": "^10.45.2",
+    "@types/lodash": "^4.17.15",
+    "lodash": "^4.17.21",
+    "notyf": "^3.10.0",
     "prettier": "^3.5.2",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

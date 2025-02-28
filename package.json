@@ -1,5 +1,10 @@
 {
   "name": "practice-project",
   "private": true,
-  "version": "0.0.0"
+  "version": "0.0.0",
+  "scripts": {
+    "b": "pnpm --filter @practice-project/backend",
+    "f": "pnpm --filter @practice-project/frontend",
+    "dev": "pnpm -r --parallel dev"
+  }
 }

@@ -2,7 +2,7 @@ import {trpcRouter} from '@practice-project/backend/src/trpc';
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
 import {createTRPCReact, httpBatchLink} from '@trpc/react-query';
 
-const trpc = createTRPCReact<trpcRouter>();
+export const trpc = createTRPCReact<trpcRouter>();
 
 const queryClient = new QueryClient({
     defaultOptions: {
