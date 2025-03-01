@@ -8,7 +8,7 @@ export const Input = ({title, formik, fieldName}: TInputProps) => {
 
         return (
             <div style={{marginBottom: 10}}>
-                <label htmlFor="documentTitle">{title}</label>
+                <label htmlFor={fieldName}>{title}</label>
                 <br />
                 <input
                     type="text"

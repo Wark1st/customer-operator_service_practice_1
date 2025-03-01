@@ -8,11 +8,10 @@ export const FIOInput = ({title, formik, fieldName}: TInputProps) => {
         const touched = formik.touched[fieldName];
         return (
             <div style={{marginBottom: 10}}>
-                <label htmlFor="documentTitle">{title}</label>
+                <label htmlFor={fieldName}>{title}</label>
                 <br />
                 <input
                     type="text"
-                    className="fio-input"
                     onChange={e => {
                         void formik.setFieldValue(fieldName, e.target.value);
                     }}

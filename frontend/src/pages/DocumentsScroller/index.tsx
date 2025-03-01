@@ -22,7 +22,7 @@ export const DocumentsScroller = props => {
                 data.map(document => (
                     <div key={document.id}>
                         <Link to={getDocumentRoute(document.id)}>
-                            {document.title} {document.documentDate} {document.status}
+                            id:{document.id} {document.title} {document.documentDate} {document.status}
                         </Link>
                     </div>
                 ))}

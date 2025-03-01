@@ -5,7 +5,7 @@ import {DocumentPage} from './pages/DocumentPage';
 import {getAllDocumentRoute, getCreateDocumentRoute, getDocumentRoute} from './lib/routes';
 import {Layout} from './components/Layout';
 import './styles/global.scss';
-import {CreateDocument} from './pages/CreateDocument';
+import {CreateDocumentPage} from './pages/CreateDocumentPage';
 
 function App() {
     return (
@@ -15,7 +15,7 @@ function App() {
                     <Route element={<Layout />}>
                         <Route path={getAllDocumentRoute()} element={<DocumentsScroller />} />
                         <Route path={getDocumentRoute(':docId')} element={<DocumentPage />} />
-                        <Route path={getCreateDocumentRoute()} element={<CreateDocument />} />
+                        <Route path={getCreateDocumentRoute()} element={<CreateDocumentPage />} />
                     </Route>
                 </Routes>
             </BrowserRouter>

@@ -1,15 +1,23 @@
 import {Segment} from '../../components/Segment';
-import {useFormik, validateYupSchema} from 'formik';
+import {useFormik} from 'formik';
 import {Input} from '../../components/Inputs/Input/Input';
 import {DateInput} from '../../components/Inputs/DateInput';
 import {FIOInput} from '../../components/Inputs/FIOInput';
 import {SelectInput} from '../../components/Inputs/SelectInput';
 import {TextAreaInput} from '../../components/Inputs/TextAreaInput';
-import {isEmpty} from 'lodash';
 import {z} from 'zod';
 import {withZodSchema} from 'formik-validator-zod';
+import {trpc} from '../../lib/trpc';
+import {CustomLoader} from '../../components/customLoader';
+import {ShowError, ShowSuccess} from '../../lib/notify';
+import {useNavigate} from 'react-router-dom';
+import { getDocumentRoute } from '../../lib/routes';
 
-export const CreateDocument = () => {
+export const CreateDocumentPage = () => {
+    let navigate = useNavigate();
+
+    const createDocument = trpc.createDocument.useMutation();
+
     const formik = useFormik({
         initialValues: {
             title: '',
@@ -20,8 +28,15 @@ export const CreateDocument = () => {
             comment: '',
             organization: ''
         },
-        onSubmit: values => {
-            console.info(values);
+        onSubmit: async values => {
+            try {
+                const response = await createDocument.mutateAsync(values);
+                console.log(response);
+                ShowSuccess('Документ успешно отправлен на согласование');
+                navigate(getDocumentRoute(response.docId));
+            } catch (e) {
+                ShowError(`При сохранении формы произошла ошибка: ${e}`);
+            }
         },
         validate: withZodSchema(
             z.object({
@@ -61,7 +76,7 @@ export const CreateDocument = () => {
                 <SelectInput
                     title="Организация заявителя"
                     formik={formik}
-                    fieldName="documentDate"
+                    fieldName="organization"
                     options={[
                         {value: 'orgId1', text: 'Орг 1'},
                         {value: 'orgId2', text: 'Орг 2'},
@@ -77,6 +92,7 @@ export const CreateDocument = () => {
 
                 <button type="submit">Отправить документ на согласование</button>
             </form>
+            {formik.isSubmitting && <CustomLoader />}
         </Segment>
     );
 };
