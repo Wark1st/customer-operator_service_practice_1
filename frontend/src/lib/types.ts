@@ -1,8 +1,5 @@
-export enum DOCUMENT_STATUSES {
-    AWAITING_SIGNING = 'AWAITING SIGNING',
-    SIGNED = 'SIGNED',
-    REJECTED = 'REJECTED'
-}
+import {FormikProps} from 'formik';
+import {DOCUMENT_STATUSES} from './enums';
 
 export type TDocument = {
     id: number;
@@ -16,3 +13,11 @@ export type TDocument = {
 };
 
 export type TDocuments = TDocument[];
+
+export type TInputProps = {
+    title?: string;
+    formik: FormikProps<any>;
+    fieldName?: string;
+};
+
+export type TSelectInputProps = TInputProps & {options: {value: string; text: string}[]};

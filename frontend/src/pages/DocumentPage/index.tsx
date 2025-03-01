@@ -1,6 +1,7 @@
 import {useParams} from 'react-router-dom';
 import {trpc} from '../../lib/trpc';
 import {Notyf} from 'notyf';
+import {Segment} from '../../components/Segment';
 
 export const DocumentPage = props => {
     const {docId} = useParams() as {docId: string};
@@ -15,8 +16,8 @@ export const DocumentPage = props => {
         notyf.error(`Ошибка загрузки: ${error}`);
     }
     return (
-        <div>
+        <Segment title={`Страница документа ${docId}`}>
             <p>Страница документа {docId}</p>
-        </div>
+        </Segment>
     );
 };

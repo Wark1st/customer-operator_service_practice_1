@@ -1,0 +1,18 @@
+.fio-input {
+    padding: 10px;
+    width: 300px;
+    margin: 10px 0;
+}
+
+.fio-input:valid {
+    border: 2px solid #4CAF50;
+}
+
+.fio-input:invalid {
+    border: 2px solid #ff5252;
+}
+
+.hint {
+    color: #666;
+    font-size: 0.9em;
+}

@@ -2,15 +2,21 @@ import {BrowserRouter, Route, Routes} from 'react-router-dom';
 import {TrpcProvider} from './lib/trpc';
 import {DocumentsScroller} from './pages/DocumentsScroller';
 import {DocumentPage} from './pages/DocumentPage';
-import {getAllDocumentRoute, getDocumentRoute} from './lib/routes';
+import {getAllDocumentRoute, getCreateDocumentRoute, getDocumentRoute} from './lib/routes';
+import {Layout} from './components/Layout';
+import './styles/global.scss';
+import {CreateDocument} from './pages/CreateDocument';
 
 function App() {
     return (
         <TrpcProvider>
             <BrowserRouter>
                 <Routes>
-                    <Route path={getAllDocumentRoute()} element={<DocumentsScroller />} />
-                    <Route path={getDocumentRoute(':docId')} element={<DocumentPage />} />
+                    <Route element={<Layout />}>
+                        <Route path={getAllDocumentRoute()} element={<DocumentsScroller />} />
+                        <Route path={getDocumentRoute(':docId')} element={<DocumentPage />} />
+                        <Route path={getCreateDocumentRoute()} element={<CreateDocument />} />
+                    </Route>
                 </Routes>
             </BrowserRouter>
         </TrpcProvider>
