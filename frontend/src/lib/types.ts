@@ -4,7 +4,7 @@ import {DOCUMENT_STATUSES} from './enums';
 export type TDocument = {
     id: number;
     title: string;
-    documentDate: string;
+    documentDate: Date;
     customer: string;
     createdDocument: string;
     status: DOCUMENT_STATUSES;

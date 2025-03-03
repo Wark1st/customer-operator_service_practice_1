@@ -11,7 +11,7 @@ import {trpc} from '../../lib/trpc';
 import {CustomLoader} from '../../components/customLoader';
 import {ShowError, ShowSuccess} from '../../lib/notify';
 import {useNavigate} from 'react-router-dom';
-import { getDocumentRoute } from '../../lib/routes';
+import {getDocumentRoute} from '../../lib/routes';
 
 export const CreateDocumentPage = () => {
     let navigate = useNavigate();
@@ -21,7 +21,7 @@ export const CreateDocumentPage = () => {
     const formik = useFormik({
         initialValues: {
             title: '',
-            documentDate: '',
+            documentDate: new Date(),
             customer: '',
             createdDocument: '',
             status: '',

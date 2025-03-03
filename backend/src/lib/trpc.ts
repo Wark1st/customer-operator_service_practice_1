@@ -1,18 +1,20 @@
-import { initTRPC } from "@trpc/server";
-import { type Express } from "express";
-import { TtrpcRouter } from "../router";
 import * as trpcExpress from "@trpc/server/adapters/express";
+import { type Express } from "express";
+import { type AppContext } from "./ctx";
+import { initTRPC } from "@trpc/server";
 
-export const trpc = initTRPC.create();
+export const trpc = initTRPC.context<AppContext>().create();
 
 export const applyTrpcToExpressApp = (
   expressApp: Express,
-  trpcRouter: TtrpcRouter
+  appContext: AppContext,
+  trpcRouter: any
 ) => {
   expressApp.use(
     "/trpc",
     trpcExpress.createExpressMiddleware({
       router: trpcRouter,
+      createContext: () => appContext,
     })
   );
 };

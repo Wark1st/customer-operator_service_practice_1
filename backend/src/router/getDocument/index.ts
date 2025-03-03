@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { trpc } from "../../lib/trpc";
-import { documents } from "../../mockData/documents";
-import { isEmpty } from "lodash";
+import { isNull } from "lodash";
 
 export const getDocumentTRPCRoute = trpc.procedure
   .input(
@@ -9,10 +8,14 @@ export const getDocumentTRPCRoute = trpc.procedure
       docId: z.string(),
     })
   )
-  .query(({ input }) => {
-    const document = documents.filter((doc) => doc.id == Number(input.docId));
-    if (isEmpty(document)) {
+  .query(async ({ ctx, input }) => {
+    const document = await ctx.prisma.document.findUnique({
+      where: {
+        id: input.docId,
+      },
+    });
+    if (isNull(document)){
       throw new Error(`Документ ${input.docId} не найден`);
     }
-    return document;
+    return document
   });
