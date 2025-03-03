@@ -12,6 +12,7 @@ model User {
   login     String   @unique
   password  String
   createdAt DateTime @default(now())
+  position  String
 }
 
 model document {

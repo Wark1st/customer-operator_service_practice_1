@@ -2,7 +2,7 @@ import { z } from "zod";
 import { trpc } from "../../lib/trpc";
 import { zCreateDocumentTrpcValidation } from "./input";
 
-export const createDocumentTrpcRouter = trpc.procedure
+export const createDocumentTrpcRoute = trpc.procedure
   .input(zCreateDocumentTrpcValidation)
   .mutation(async ({ ctx, input }) => {
     try {

@@ -57,7 +57,6 @@ export const CreateDocumentPage = () => {
             })
         )
     });
-    console.log(formik);
 
     return (
         <Segment title="Создание документа">
