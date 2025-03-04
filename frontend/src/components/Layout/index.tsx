@@ -1,16 +1,38 @@
-import {getAllDocumentRoute, getCreateDocumentRoute} from '../../lib/routes';
+import {
+    getAllDocumentRoute,
+    getCreateDocumentRoute,
+    getSignInRoute,
+    getSignOutRoute,
+    getSignUpRoute
+} from '../../lib/routes';
 import {Link, Outlet} from 'react-router-dom';
+import {CustomLoader} from '../customLoader';
+import {trpc} from '../../lib/trpc';
 
 export const Layout = () => {
+    const {data, isLoading, isFetching, isError} = trpc.getMe.useQuery();
     return (
         <div>
             <p>
                 <b>Какой-то текст написан</b>
             </p>
             <ul>
-                <li>
-                    <Link to={'/'}>Назад</Link>
-                </li>
+                {isLoading || isFetching || isError ? null : data.me ? (
+                    <>
+                        <li>
+                            <Link to={getSignOutRoute()}>Log Out ({data.me.login})</Link>
+                        </li>
+                    </>
+                ) : (
+                    <>
+                        <li>
+                            <Link to={getSignUpRoute()}>Sign Up</Link>
+                        </li>
+                        <li>
+                            <Link to={getSignInRoute()}>Sign In</Link>
+                        </li>
+                    </>
+                )}
             </ul>
             <hr />
             <table>
@@ -32,6 +54,7 @@ export const Layout = () => {
                     </td>
                 </tr>
             </table>
+            {isLoading && <CustomLoader />}
         </div>
     );
 };

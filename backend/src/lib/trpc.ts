@@ -1,9 +1,21 @@
 import * as trpcExpress from "@trpc/server/adapters/express";
 import { type Express } from "express";
 import { type AppContext } from "./ctx";
-import { initTRPC } from "@trpc/server";
+import { type inferAsyncReturnType, initTRPC } from "@trpc/server";
+import { TExpressRequest } from "../utils/types";
 
-export const trpc = initTRPC.context<AppContext>().create();
+const getCreateTrpcContext =
+  (appContext: AppContext) =>
+  ({ req }: trpcExpress.CreateExpressContextOptions) => ({
+    ...appContext,
+    me: (req as TExpressRequest).user || null,
+  });
+
+type TrpcContext = inferAsyncReturnType<
+  ReturnType<typeof getCreateTrpcContext>
+>;
+
+export const trpc = initTRPC.context<TrpcContext>().create();
 
 export const applyTrpcToExpressApp = (
   expressApp: Express,
@@ -14,7 +26,7 @@ export const applyTrpcToExpressApp = (
     "/trpc",
     trpcExpress.createExpressMiddleware({
       router: trpcRouter,
-      createContext: () => appContext,
+      createContext: getCreateTrpcContext(appContext),
     })
   );
 };

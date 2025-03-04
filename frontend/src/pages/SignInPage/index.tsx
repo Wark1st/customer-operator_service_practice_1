@@ -1,15 +1,20 @@
 import {Segment} from '../../components/Segment';
 import {useFormik} from 'formik';
 import {Input} from '../../components/Inputs/Input/Input';
+import Cookies from 'js-cookie';
 import {z} from 'zod';
 import {withZodSchema} from 'formik-validator-zod';
 import {trpc} from '../../lib/trpc';
 import {CustomLoader} from '../../components/customLoader';
-import {ShowError, ShowSuccess} from '../../lib/notify';
+import {ShowError} from '../../lib/notify';
 import {PasswordInput} from '../../components/Inputs/PasswordInput';
+import {useNavigate} from 'react-router-dom';
+import {getAllDocumentRoute} from '../../lib/routes';
 
 export const SignInPage = () => {
-    const createDocument = trpc.signIn.useMutation();
+    const trpcUtils = trpc.useContext();
+    const navigate = useNavigate();
+    const signIn = trpc.signIn.useMutation();
 
     const formik = useFormik({
         initialValues: {
@@ -18,9 +23,10 @@ export const SignInPage = () => {
         },
         onSubmit: async values => {
             try {
-                const response = await createDocument.mutateAsync(values);
-                ShowSuccess('Вход выполнен успешно');
-                formik.resetForm();
+                const {token} = await signIn.mutateAsync(values);
+                Cookies.set('token', token, {expires: 99999});
+                void trpcUtils.invalidate();
+                navigate(getAllDocumentRoute());
             } catch (e) {
                 console.log(e);
                 ShowError(`${String(e).split(': ')[1]}`);

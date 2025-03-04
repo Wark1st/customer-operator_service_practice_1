@@ -10,7 +10,7 @@ import {ShowError, ShowSuccess} from '../../lib/notify';
 import {PasswordInput} from '../../components/Inputs/PasswordInput';
 
 export const SignUpPage = () => {
-    const createDocument = trpc.signUp.useMutation();
+    const signUp = trpc.signUp.useMutation();
 
     const formik = useFormik({
         initialValues: {
@@ -20,7 +20,7 @@ export const SignUpPage = () => {
         },
         onSubmit: async values => {
             try {
-                const response = await createDocument.mutateAsync(values);
+                const {token} = await signUp.mutateAsync(values);
                 ShowSuccess('Пользователь успешно зарегистрирован');
                 formik.resetForm();
             } catch (e) {

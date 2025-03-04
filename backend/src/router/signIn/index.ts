@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { trpc } from "../../lib/trpc";
 import { getPasswordHash } from "../../utils/getPasswordHash";
+import { signJWT } from "../../utils/singJWT";
 
 export const signInTrpcRoute = trpc.procedure
   .input(
@@ -16,8 +17,11 @@ export const signInTrpcRoute = trpc.procedure
         password: getPasswordHash(input.password),
       },
     });
+    console.log(user);
     if (!user) {
       throw new Error("Неверный пользователь или пароль");
     }
-    return true;
+
+    const token = signJWT(user?.id);
+    return { token };
   });

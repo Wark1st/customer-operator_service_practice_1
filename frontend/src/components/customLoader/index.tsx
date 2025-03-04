@@ -1,5 +1,9 @@
-import Loader from 'react-js-loader';
+import {Audio} from 'react-loader-spinner';
 
 export const CustomLoader = () => {
-    return <Loader type="spinner-default" bgcolor="green" color="blue" title={'spinner-default'} size={100} />;
+    return (
+        <div>
+            <Audio height="80" width="80" color="blue" ariaLabel="three-dots-loading" />
+        </div>
+    );
 };

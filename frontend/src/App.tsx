@@ -7,6 +7,7 @@ import {
     getCreateDocumentRoute,
     getDocumentRoute,
     getSignInRoute,
+    getSignOutRoute,
     getSignUpRoute
 } from './lib/routes';
 import {Layout} from './components/Layout';
@@ -14,12 +15,14 @@ import './styles/global.scss';
 import {CreateDocumentPage} from './pages/CreateDocumentPage';
 import {SignUpPage} from './pages/SignUpPage';
 import {SignInPage} from './pages/SignInPage';
+import { SignOutPage } from './pages/SignOutPage';
 
 function App() {
     return (
         <TrpcProvider>
             <BrowserRouter>
                 <Routes>
+                <Route path={getSignOutRoute()} element={<SignOutPage />} />
                     <Route element={<Layout />}>
                         <Route path={getAllDocumentRoute()} element={<DocumentsScroller />} />
                         <Route path={getDocumentRoute(':docId')} element={<DocumentPage />} />
