@@ -6,9 +6,9 @@ export const createDocumentTrpcRoute = trpc.procedure
   .input(zCreateDocumentTrpcValidation)
   .mutation(async ({ ctx, input }) => {
     try {
-      await ctx.prisma.document.create({
+      const document = await ctx.prisma.document.create({
         data: {
-          createdDocument: "Петров Петр Петрович",
+          createdDocument: ctx.me?.FIO || "не указано",
           status: "AWAITING SIGNING",
           title: input.title,
           customer: input.customer,
@@ -17,8 +17,8 @@ export const createDocumentTrpcRoute = trpc.procedure
           organization: input.organization,
         },
       });
+      return { docId: document.id };
     } catch (e) {
       throw new Error(`${e}`);
     }
-    return true;
   });

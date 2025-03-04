@@ -1,4 +1,5 @@
 import {TInputProps} from '../../../lib/types';
+import styles from '../index.module.scss';
 
 export const PasswordInput = ({title, formik, fieldName}: TInputProps) => {
     if (fieldName) {
@@ -18,11 +19,12 @@ export const PasswordInput = ({title, formik, fieldName}: TInputProps) => {
                     onBlur={() => {
                         void formik.setFieldTouched(fieldName);
                     }}
+                    className={styles.input}
                     value={value}
                     name={fieldName}
                     id={fieldName}
                 />
-                {!!touched && error && <div style={{color: 'red'}}>{error}</div>}
+                {!!touched && error && <div className={styles.errorMessage}>{error}</div>}
             </div>
         );
     }

@@ -8,12 +8,14 @@ import {trpc} from '../../lib/trpc';
 import {CustomLoader} from '../../components/customLoader';
 import {ShowError, ShowSuccess} from '../../lib/notify';
 import {PasswordInput} from '../../components/Inputs/PasswordInput';
+import {FIOInput} from '../../components/Inputs/FIOInput';
 
 export const SignUpPage = () => {
     const signUp = trpc.signUp.useMutation();
 
     const formik = useFormik({
         initialValues: {
+            FIO: '',
             login: '',
             password: '',
             position: ''
@@ -30,8 +32,15 @@ export const SignUpPage = () => {
         },
         validate: withZodSchema(
             z.object({
-                login: z.string().min(1),
-                password: z.string().min(1),
+                FIO: z
+                    .string()
+                    .min(1, 'Поле ФИО должно быть не пустым')
+                    .regex(
+                        /^[А-ЯЁ][а-яё]+(?:\s[А-ЯЁ][а-яё]+){2}$/,
+                        'Поле ФИО должно быть заполнено в формате Фамилия Имя Отчество'
+                    ),
+                login: z.string().min(1, 'Поле ФИО должно быть не пустым'),
+                password: z.string().min(1, 'Поле ФИО должно быть не пустым'),
                 position: z.string()
             })
         )
@@ -45,6 +54,7 @@ export const SignUpPage = () => {
                     formik.handleSubmit();
                 }}
             >
+                <FIOInput title="ФИО" formik={formik} fieldName="FIO" />
                 <Input title="Логин" formik={formik} fieldName="login" />
 
                 <PasswordInput title="Пароль" formik={formik} fieldName="password" />

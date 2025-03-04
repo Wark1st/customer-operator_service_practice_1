@@ -16,6 +16,7 @@ export const signUpTrpcRoute = trpc.procedure
     }
     const user = await ctx.prisma.user.create({
       data: {
+        FIO: input.FIO,
         login: input.login,
         password: getPasswordHash(input.password),
         position: input.position,

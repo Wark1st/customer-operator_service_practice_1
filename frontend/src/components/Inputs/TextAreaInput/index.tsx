@@ -1,4 +1,5 @@
 import {TInputProps} from '../../../lib/types';
+import styles from '../index.module.scss';
 
 export const TextAreaInput = ({title, formik, fieldName}: TInputProps) => {
     if (fieldName) {
@@ -12,6 +13,7 @@ export const TextAreaInput = ({title, formik, fieldName}: TInputProps) => {
                         void formik.setFieldValue(fieldName, e.target.value);
                     }}
                     value={value}
+                    className={styles.input}
                     name={fieldName}
                     id={fieldName}
                 />

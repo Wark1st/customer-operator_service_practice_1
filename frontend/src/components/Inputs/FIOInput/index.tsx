@@ -1,5 +1,5 @@
 import {TInputProps} from '../../../lib/types';
-import '../FIOInput/index.module.scss';
+import styles from '../index.module.scss';
 
 export const FIOInput = ({title, formik, fieldName}: TInputProps) => {
     if (fieldName) {
@@ -19,11 +19,12 @@ export const FIOInput = ({title, formik, fieldName}: TInputProps) => {
                         void formik.setFieldTouched(fieldName);
                     }}
                     value={value}
+                    className={styles.input}
                     name={fieldName}
                     placeholder="Иванов Иван Иванович"
                     id={fieldName}
                 />
-                {!!touched && error && <div style={{color: 'red'}}>{error}</div>}
+                {!!touched && error && <div className={styles.errorMessage}>{error}</div>}
             </div>
         );
     }

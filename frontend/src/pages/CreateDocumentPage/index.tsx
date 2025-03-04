@@ -1,4 +1,4 @@
-import {Segment} from '../../components/Segment';
+import styles from './index.module.scss';
 import {useFormik} from 'formik';
 import {Input} from '../../components/Inputs/Input/Input';
 import {DateInput} from '../../components/Inputs/DateInput';
@@ -11,7 +11,8 @@ import {trpc} from '../../lib/trpc';
 import {CustomLoader} from '../../components/customLoader';
 import {ShowError, ShowSuccess} from '../../lib/notify';
 import {useNavigate} from 'react-router-dom';
-import {getDocumentRoute} from '../../lib/routes';
+import {getAllDocumentRoute, getDocumentRoute} from '../../lib/routes';
+import {FileInput} from '../../components/Inputs/FileInput';
 
 export const CreateDocumentPage = () => {
     let navigate = useNavigate();
@@ -26,10 +27,12 @@ export const CreateDocumentPage = () => {
             createdDocument: '',
             status: '',
             comment: '',
-            organization: ''
+            organization: '',
+            filenput: ''
         },
         onSubmit: async values => {
             try {
+                console.log(values);
                 const response = await createDocument.mutateAsync(values);
                 console.log(response);
                 ShowSuccess('Документ успешно отправлен на согласование');
@@ -59,12 +62,19 @@ export const CreateDocumentPage = () => {
     });
 
     return (
-        <Segment title="Создание документа">
+        <div className={styles.container}>
+            <div className={styles.header}>
+                <h1>Создание нового документа</h1>
+                <button onClick={() => navigate(getAllDocumentRoute())} className={styles.cancelButton}>
+                    Отмена
+                </button>
+            </div>
             <form
                 onSubmit={e => {
                     e.preventDefault();
                     formik.handleSubmit();
                 }}
+                className={styles.form}
             >
                 <Input title="Заголовок прикрепляемого документа:" formik={formik} fieldName="title" />
 
@@ -89,9 +99,11 @@ export const CreateDocumentPage = () => {
                     fieldName="comment"
                 />
 
+                <FileInput title="Прикрепите скан документа в формате PDF:" formik={formik} fieldName="filenput" />
+
                 <button type="submit">Отправить документ на согласование</button>
             </form>
             {formik.isSubmitting && <CustomLoader />}
-        </Segment>
+        </div>
     );
 };

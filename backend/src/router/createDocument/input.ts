@@ -17,4 +17,5 @@ export const zCreateDocumentTrpcValidation = z.object({
     .max(new Date(), { message: "Дата не может быть будущей" }),
   comment: z.string(),
   organization: z.string(),
+  file: z.custom<File>(),
 });

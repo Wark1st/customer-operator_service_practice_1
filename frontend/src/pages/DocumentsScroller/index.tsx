@@ -1,11 +1,13 @@
 import {useEffect, useState} from 'react';
 import {getDocuments, queryManager} from '../../lib/network';
-import {TDocuments} from '../../lib/types';
+import {TDocument, TDocuments} from '../../lib/types';
 import {trpc} from '../../lib/trpc';
 import {Notyf} from 'notyf';
 import {Link} from 'react-router-dom';
-import {getDocumentRoute} from '../../lib/routes';
-import {isEmpty} from 'lodash';
+import styles from './index.module.scss';
+import {CustomLoader} from '../../components/customLoader';
+import {getFullDate} from '../../utls/formatDate';
+import {StatusElement} from '../../components/statusElement';
 
 export const DocumentsScroller = props => {
     const notyf = new Notyf();
@@ -18,17 +20,35 @@ export const DocumentsScroller = props => {
     console.log(data);
 
     return (
-        <div>
-            <h1>Доступные документы:</h1>
-            {data &&
-                !isEmpty(data) &&
-                data.map(document => (
-                    <div key={document.id}>
-                        <Link to={getDocumentRoute(document.id)}>
-                            id:{document.id} {document.title} {document.documentDate} {document.status}
-                        </Link>
-                    </div>
-                ))}
+        <div className={styles.container}>
+            <h1 className={styles.pageTitle}>Ваши документы</h1>
+
+            {isLoading ? (
+                <CustomLoader />
+            ) : (
+                <ul className={styles.documentsList}>
+                    {data.map((doc: TDocument) => (
+                        <li key={doc.id} className={styles.documentItem}>
+                            <Link to={`/document/${doc.id}`} className={styles.documentLink}>
+                                <div className={styles.contentWrapper}>
+                                    <div className={styles.mainInfo}>
+                                        <h3 className={styles.title}>{doc.title}</h3>
+                                        <span className={styles.date}>
+                                            Дата документа: {getFullDate(doc.documentDate)}
+                                        </span>
+                                    </div>
+
+                                    <div className={styles.additionalInfo}>
+                                        <span className={styles.organization}>{doc.createdDocument}</span>
+                                        <span className={styles.organization}>{doc.organization}</span>
+                                        <StatusElement status={doc.status} />
+                                    </div>
+                                </div>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
     );
 };

@@ -9,6 +9,7 @@ datasource db {
 
 model User {
   id        String   @id @default(uuid())
+  FIO       String   @default("Не указано")
   login     String   @unique
   password  String
   createdAt DateTime @default(now())

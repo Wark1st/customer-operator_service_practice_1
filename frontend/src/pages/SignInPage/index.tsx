@@ -1,4 +1,4 @@
-import {Segment} from '../../components/Segment';
+import styles from './index.module.scss';
 import {useFormik} from 'formik';
 import {Input} from '../../components/Inputs/Input/Input';
 import Cookies from 'js-cookie';
@@ -34,27 +34,36 @@ export const SignInPage = () => {
         },
         validate: withZodSchema(
             z.object({
-                login: z.string().min(1),
-                password: z.string().min(1)
+                login: z.string().min(1, 'Логин не может быть пустым'),
+                password: z.string().min(1, 'Пароль не может быть пустым')
             })
         )
     });
 
     return (
-        <Segment title="Вход в аккаунт">
-            <form
-                onSubmit={e => {
-                    e.preventDefault();
-                    formik.handleSubmit();
-                }}
-            >
-                <Input title="Логин" formik={formik} fieldName="login" />
+        <div className={styles.loginContainer}>
+            {formik.isSubmitting ? (
+                <CustomLoader />
+            ) : (
+                <form
+                    onSubmit={e => {
+                        e.preventDefault();
+                        formik.handleSubmit();
+                    }}
+                    className={styles.loginForm}
+                >
+                    <h2 className={styles.title}>Вход в аккаунт</h2>
+                    <div className={styles.formGroup}>
+                        <Input title="Логин" formik={formik} fieldName="login" />
 
-                <PasswordInput title="Пароль" formik={formik} fieldName="password" />
+                        <PasswordInput title="Пароль" formik={formik} fieldName="password" />
 
-                <button type="submit">Войти</button>
-            </form>
-            {formik.isSubmitting && <CustomLoader />}
-        </Segment>
+                        <button className={styles.submitButton} type="submit" disabled={formik.isSubmitting}>
+                            Войти
+                        </button>
+                    </div>
+                </form>
+            )}
+        </div>
     );
 };

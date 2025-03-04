@@ -1,0 +1,24 @@
+@import '../../styles/vars';
+
+.status {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    
+    &.SIGNED {
+      background: rgba($status-completed, 0.15);
+      color: $status-completed;
+    }
+    
+    &.AWAITING_SIGNING {
+      background: rgba($status-pending, 0.15);
+      color: $status-pending;
+    }
+    
+    &.REJECTED {
+      background: rgba($status-rejected, 0.15);
+      color: $status-rejected;
+    }
+  }

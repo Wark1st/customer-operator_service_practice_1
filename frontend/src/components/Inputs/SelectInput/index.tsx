@@ -1,4 +1,5 @@
 import {TSelectInputProps} from '../../../lib/types';
+import styles from '../index.module.scss';
 
 export const SelectInput = ({title, formik, fieldName, options}: TSelectInputProps) => {
     if (fieldName) {
@@ -14,6 +15,7 @@ export const SelectInput = ({title, formik, fieldName, options}: TSelectInputPro
                     value={value}
                     name={fieldName}
                     id={fieldName}
+                    className={styles.input}
                 >
                     {options.map(opt => (
                         <option id={opt.value} value={opt.value}>

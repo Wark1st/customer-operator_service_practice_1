@@ -1,9 +1,9 @@
-import {Audio} from 'react-loader-spinner';
+import styles from './index.module.scss';
 
 export const CustomLoader = () => {
     return (
-        <div>
-            <Audio height="80" width="80" color="blue" ariaLabel="three-dots-loading" />
+        <div className={styles.loaderContainer}>
+            <div className={styles.loader}></div>
         </div>
     );
 };
