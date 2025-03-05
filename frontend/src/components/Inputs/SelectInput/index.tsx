@@ -18,7 +18,7 @@ export const SelectInput = ({title, formik, fieldName, options}: TSelectInputPro
                     className={styles.input}
                 >
                     {options.map(opt => (
-                        <option id={opt.value} value={opt.value}>
+                        <option key={opt.value} value={opt.value}>
                             {opt.text}
                         </option>
                     ))}

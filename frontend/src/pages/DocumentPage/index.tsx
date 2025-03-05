@@ -1,7 +1,7 @@
+import styles from './index.module.scss';
 import {useNavigate, useParams} from 'react-router-dom';
 import {trpc} from '../../lib/trpc';
 import {Notyf} from 'notyf';
-import styles from './index.module.scss';
 import {getFullDate} from '../../utls/formatDate';
 import {InfoItem} from '../../components/InfoItem';
 import {StatusElement} from '../../components/statusElement';
@@ -15,8 +15,6 @@ export const DocumentPage = props => {
     const notyf = new Notyf();
 
     const {data, error, isLoading, isError} = trpc.getDoc.useQuery({docId});
-
-    console.log(data);
 
     if (isError) {
         notyf.error(`Ошибка загрузки: ${error}`);
@@ -62,8 +60,12 @@ export const DocumentPage = props => {
                         <div className={`${styles.card} ${styles.fullWidth}`}>
                             <h3 className={styles.cardTitle}>Документ</h3>
                             <div className={styles.pdfViewer}>
-                                {/* Здесь можно интегрировать react-pdf или аналогичную библиотеку */}
-                                <p>Загрузка PDF документа...</p>
+                                <embed
+                                    src={`http://localhost:8080/getFile/${docId}`}
+                                    type="application/pdf"
+                                    width="100%"
+                                    height="100%"
+                                />
                             </div>
                         </div>
                     </div>

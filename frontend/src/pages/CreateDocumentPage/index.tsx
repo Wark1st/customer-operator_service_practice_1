@@ -13,8 +13,12 @@ import {ShowError, ShowSuccess} from '../../lib/notify';
 import {useNavigate} from 'react-router-dom';
 import {getAllDocumentRoute, getDocumentRoute} from '../../lib/routes';
 import {FileInput} from '../../components/Inputs/FileInput';
+import {useState} from 'react';
+import axios from 'axios';
 
 export const CreateDocumentPage = () => {
+    const [file, setFile] = useState<HTMLInputElement>();
+
     let navigate = useNavigate();
 
     const createDocument = trpc.createDocument.useMutation();
@@ -27,14 +31,16 @@ export const CreateDocumentPage = () => {
             createdDocument: '',
             status: '',
             comment: '',
-            organization: '',
-            filenput: ''
+            organization: ''
         },
         onSubmit: async values => {
             try {
                 console.log(values);
                 const response = await createDocument.mutateAsync(values);
-                console.log(response);
+                const formData = new FormData();
+                //@ts-ignore
+                formData.append('file', file, `${response.docId}.pdf`);
+                const res = await axios.post('http://localhost:8080/uploadFile', formData);
                 ShowSuccess('Документ успешно отправлен на согласование');
                 navigate(getDocumentRoute(response.docId));
             } catch (e) {
@@ -99,7 +105,7 @@ export const CreateDocumentPage = () => {
                     fieldName="comment"
                 />
 
-                <FileInput title="Прикрепите скан документа в формате PDF:" formik={formik} fieldName="filenput" />
+                <FileInput title="Прикрепите скан документа в формате PDF:" setFile={setFile} fieldName="fileInput" />
 
                 <button type="submit">Отправить документ на согласование</button>
             </form>
