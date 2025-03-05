@@ -1,7 +1,6 @@
 import {isDate} from 'lodash';
 
 export const getFullDate = strDate => {
-    console.log(strDate, isDate(strDate));
     try {
         const date = new Date(strDate);
         const day = String(date.getDay()).padStart(2, '0');

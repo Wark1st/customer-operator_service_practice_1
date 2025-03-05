@@ -15,6 +15,7 @@ export const createDocumentTrpcRoute = trpc.procedure
           documentDate: input.documentDate,
           comment: input.comment,
           organization: input.organization,
+          operatorComment: "",
         },
       });
       return { docId: document.id };

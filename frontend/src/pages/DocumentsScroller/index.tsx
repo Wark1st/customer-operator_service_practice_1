@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {getDocuments, queryManager} from '../../lib/network';
-import {TDocument, TDocuments} from '../../lib/types';
+import {TDocument, TDocuments, TFilterType} from '../../lib/types';
 import {trpc} from '../../lib/trpc';
 import {Notyf} from 'notyf';
 import {Link} from 'react-router-dom';
@@ -8,9 +8,12 @@ import styles from './index.module.scss';
 import {CustomLoader} from '../../components/customLoader';
 import {getFullDate} from '../../utls/formatDate';
 import {StatusElement} from '../../components/statusElement';
+import {FilterPanel} from '../../components/FilterPanel';
 
 export const DocumentsScroller = props => {
     const notyf = new Notyf();
+
+    const [filters, setFilters] = useState<TFilterType>();
 
     const {data, error, isLoading, isError} = trpc.getDocs.useQuery();
 
@@ -21,6 +24,11 @@ export const DocumentsScroller = props => {
 
     return (
         <div className={styles.container}>
+            <FilterPanel
+                onApplyFilters={filters => {
+                    console.log(filters);
+                }}
+            />
             <h1 className={styles.pageTitle}>Ваши документы</h1>
 
             {isLoading ? (

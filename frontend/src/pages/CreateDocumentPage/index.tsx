@@ -35,7 +35,6 @@ export const CreateDocumentPage = () => {
         },
         onSubmit: async values => {
             try {
-                console.log(values);
                 const response = await createDocument.mutateAsync(values);
                 const formData = new FormData();
                 //@ts-ignore

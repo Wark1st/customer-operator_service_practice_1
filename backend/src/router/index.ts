@@ -1,4 +1,5 @@
 import { trpc } from "../lib/trpc";
+import { changeStatusTrpcRoute } from "./changeStatus";
 import { createDocumentTrpcRoute } from "./createDocument";
 import { getDocumentTRPCRoute } from "./getDocument";
 import { getDocumentsTRPCRoute } from "./getDocuments";
@@ -12,7 +13,8 @@ export const trpcRouter = trpc.router({
   createDocument: createDocumentTrpcRoute,
   signUp: signUpTrpcRoute,
   signIn: signInTrpcRoute,
-  getMe: getMeTrpcRoute
+  getMe: getMeTrpcRoute,
+  changeStatus: changeStatusTrpcRoute,
 });
 
 export type TtrpcRouter = typeof trpcRouter;

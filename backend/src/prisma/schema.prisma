@@ -26,4 +26,5 @@ model document {
   status          String
   comment         String
   organization    String
+  operatorComment String   @default("")
 }

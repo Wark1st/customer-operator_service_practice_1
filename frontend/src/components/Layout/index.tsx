@@ -9,6 +9,7 @@ import {Link, Outlet, useNavigate} from 'react-router-dom';
 import {CustomLoader} from '../customLoader';
 import {trpc} from '../../lib/trpc';
 import styles from './index.module.scss';
+import {POSITIONS} from '../../lib/enums';
 
 export const Layout = () => {
     const {data, isLoading, isFetching, isError} = trpc.getMe.useQuery();
@@ -20,9 +21,14 @@ export const Layout = () => {
                     <Link to={getAllDocumentRoute()} className={styles.navLink}>
                         Все документы
                     </Link>
-                    <Link to={getCreateDocumentRoute()} className={styles.navLink}>
-                        Создать документ
-                    </Link>
+                    {isLoading || isFetching || isError
+                        ? null
+                        : data.me &&
+                          data.me.position !== POSITIONS.OFFICER && (
+                              <Link to={getCreateDocumentRoute()} className={styles.navLink}>
+                                  Создать документ
+                              </Link>
+                          )}
                 </div>
 
                 <div className={styles.rightSection}>

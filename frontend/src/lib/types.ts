@@ -21,3 +21,10 @@ export type TInputProps = {
 };
 
 export type TSelectInputProps = TInputProps & {options: {value: string; text: string}[]};
+
+export type TFilterType = {
+    status: string;
+    organization: string;
+    documentDate: Date | null;
+    customer: string;
+};

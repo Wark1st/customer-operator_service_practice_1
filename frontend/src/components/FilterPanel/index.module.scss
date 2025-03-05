@@ -1,0 +1,117 @@
+.filterPanel {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    max-height: 60px;
+  
+    &.open {
+      max-height: 400px;
+    }
+  }
+  
+  .toggleButton {
+    width: 100%;
+    padding: 1rem;
+    background: #2196F3;
+    color: white;
+    border: none;
+    text-align: left;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s ease;
+  
+    &:hover {
+      background: #1976D2;
+    }
+  }
+  
+  .filterContent {
+    padding: 1.5rem;
+    border-top: 1px solid #eee;
+  }
+  
+  .filterRow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .filterGroup {
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #444;
+      font-weight: 500;
+    }
+  
+    select, input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+  
+      &:focus {
+        outline: none;
+        border-color: #2196F3;
+      }
+    }
+  }
+  
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+  }
+  
+  .applyButton {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  
+    &:hover {
+      background: #388E3C;
+    }
+  }
+  
+  .resetButton {
+    background: #f5f5f5;
+    color: #666;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  
+    &:hover {
+      background: #eee;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .filterRow {
+      grid-template-columns: 1fr;
+    }
+  
+    .actions {
+      flex-direction: column;
+    }
+  
+    .applyButton, .resetButton {
+      width: 100%;
+    }
+  }
