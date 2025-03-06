@@ -10,7 +10,11 @@ export enum DOCUMENT_STATUSES_TRANSLATER {
     REJECTED = 'Отклонен'
 }
 
-export const DOCUMENT_STATUSES_NAMES = [DOCUMENT_STATUSES.SIGNED, DOCUMENT_STATUSES.REJECTED];
+export const DOCUMENT_STATUSES_NAMES = [
+    DOCUMENT_STATUSES.SIGNED,
+    DOCUMENT_STATUSES.REJECTED,
+    DOCUMENT_STATUSES.AWAITING_SIGNING
+];
 
 export enum POSITIONS {
     OFFICER = 'OFFICER',
@@ -21,3 +25,11 @@ export enum POSITIONS_TRANSLATER {
     OFFICER = 'Сотрудник банка',
     CLIENT = 'Сотрудник клиента'
 }
+
+export const ORGANIZATION = [
+    'ООО "Ромашка"',
+    'АО "ФинансГрупп"',
+    'ИП Иванов',
+    'ООО "ТехноПрофи"',
+    'ООО "Рога и Копыта"'
+];

@@ -91,11 +91,6 @@ export const CreateDocumentPage = () => {
                     title="Организация заявителя"
                     formik={formik}
                     fieldName="organization"
-                    options={[
-                        {value: 'orgId1', text: 'Орг 1'},
-                        {value: 'orgId2', text: 'Орг 2'},
-                        {value: 'orgId3', text: 'Орг 3'}
-                    ]}
                 />
 
                 <TextAreaInput

@@ -1,40 +1,39 @@
 import React, {useState} from 'react';
 import styles from './index.module.scss';
+import {DOCUMENT_STATUSES, DOCUMENT_STATUSES_NAMES, ORGANIZATION} from '../../lib/enums';
+import {TFilterType} from '../../lib/types';
 
 export const FilterPanel = ({onApplyFilters}) => {
     const [isOpen, setIsOpen] = useState(false);
-    const [filters, setFilters] = useState({
-        status: '',
-        documentDate: '',
-        organization: '',
-        initiator: ''
+    const [filters, setFilters] = useState<TFilterType>({
+        status: undefined,
+        organization: undefined,
+        documentDate: undefined,
+        customer: undefined
     });
 
-    const statusOptions = [
-        {value: 'pending', label: 'На согласовании'},
-        {value: 'approved', label: 'Утвержден'},
-        {value: 'rejected', label: 'Отклонен'},
-        {value: 'completed', label: 'Завершен'}
-    ];
-
-    const organizations = ['ООО "Ромашка"', 'АО "ФинансГрупп"', 'ИП Иванов', 'ООО "ТехноПрофи"'];
-
     const handleInputChange = e => {
+        console.log(e);
         const {name, value} = e.target;
-        setFilters(prev => ({...prev, [name]: value}));
+        if (name !== 'documentDate'){
+            setFilters(prev => ({...prev, [name]: value}));
+        }else{
+            setFilters(prev => ({...prev, [name]: new Date(value)}));
+        }
     };
 
     const handleApply = () => {
+        console.log('inFilt', filters);
         onApplyFilters(filters);
         setIsOpen(false);
     };
 
     const handleReset = () => {
         setFilters({
-            status: '',
-            documentDate: '',
-            organization: '',
-            initiator: ''
+            status: undefined,
+            organization: undefined,
+            documentDate: undefined,
+            customer: undefined
         });
         onApplyFilters({});
     };
@@ -51,9 +50,9 @@ export const FilterPanel = ({onApplyFilters}) => {
                         <label>Статус:</label>
                         <select name="status" value={filters.status} onChange={handleInputChange}>
                             <option value="">Все статусы</option>
-                            {statusOptions.map(option => (
-                                <option key={option.value} value={option.value}>
-                                    {option.label}
+                            {DOCUMENT_STATUSES_NAMES.map((option: DOCUMENT_STATUSES) => (
+                                <option key={option} value={option}>
+                                    {DOCUMENT_STATUSES[option]}
                                 </option>
                             ))}
                         </select>
@@ -75,7 +74,7 @@ export const FilterPanel = ({onApplyFilters}) => {
                         <label>Организация:</label>
                         <select name="organization" value={filters.organization} onChange={handleInputChange}>
                             <option value="">Все организации</option>
-                            {organizations.map(org => (
+                            {ORGANIZATION.map(org => (
                                 <option key={org} value={org}>
                                     {org}
                                 </option>
@@ -87,7 +86,7 @@ export const FilterPanel = ({onApplyFilters}) => {
                         <label>Инициатор запроса:</label>
                         <input
                             type="text"
-                            name="initiator"
+                            name="customer"
                             value={filters.initiator}
                             onChange={handleInputChange}
                             placeholder="Введите имя"

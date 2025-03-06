@@ -9,13 +9,20 @@ import {CustomLoader} from '../../components/customLoader';
 import {getFullDate} from '../../utls/formatDate';
 import {StatusElement} from '../../components/statusElement';
 import {FilterPanel} from '../../components/FilterPanel';
+import {Seacher} from '../../components/Seacher';
 
 export const DocumentsScroller = props => {
     const notyf = new Notyf();
 
-    const [filters, setFilters] = useState<TFilterType>();
+    const [filters, setFilters] = useState<TFilterType>({
+        search: '',
+        status: undefined,
+        organization: undefined,
+        documentDate: undefined,
+        customer: undefined
+    });
 
-    const {data, error, isLoading, isError} = trpc.getDocs.useQuery();
+    const {data, error, isLoading, isError} = trpc.getDocs.useQuery(filters);
 
     if (isError) {
         notyf.error(`Ошибка загрузки: ${error}`);
@@ -24,9 +31,16 @@ export const DocumentsScroller = props => {
 
     return (
         <div className={styles.container}>
+            <Seacher
+                onSearch={search => {
+                    setFilters({...filters, search});
+                    console.log(search, filters);
+                }}
+            />
             <FilterPanel
-                onApplyFilters={filters => {
-                    console.log(filters);
+                onApplyFilters={filt => {
+                    console.log(filt);
+                    setFilters(filt);
                 }}
             />
             <h1 className={styles.pageTitle}>Ваши документы</h1>
@@ -47,7 +61,7 @@ export const DocumentsScroller = props => {
                                     </div>
 
                                     <div className={styles.additionalInfo}>
-                                        <span className={styles.organization}>{doc.createdDocument}</span>
+                                        <span className={styles.organization}>{doc.customer}</span>
                                         <span className={styles.organization}>{doc.organization}</span>
                                         <StatusElement status={doc.status} />
                                     </div>

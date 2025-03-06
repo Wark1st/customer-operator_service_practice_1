@@ -1,3 +1,4 @@
+import {ORGANIZATION} from '../../../lib/enums';
 import {TSelectInputProps} from '../../../lib/types';
 import styles from '../index.module.scss';
 
@@ -17,12 +18,10 @@ export const SelectInput = ({title, formik, fieldName, options}: TSelectInputPro
                     id={fieldName}
                     className={styles.input}
                 >
-                    <option key={'empty'} value={''}>
-                        {''}
-                    </option>
-                    {options.map(opt => (
-                        <option key={opt.value} value={opt.value}>
-                            {opt.text}
+                    <option value="">Все организации</option>
+                    {ORGANIZATION.map(org => (
+                        <option key={org} value={org}>
+                            {org}
                         </option>
                     ))}
                 </select>
