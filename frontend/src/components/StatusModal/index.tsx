@@ -1,4 +1,4 @@
-import {DOCUMENT_STATUSES, DOCUMENT_STATUSES_NAMES} from '../../lib/enums';
+import {DOCUMENT_STATUSES, DOCUMENT_STATUSES_NAMES, DOCUMENT_STATUSES_TRANSLATER} from '../../lib/enums';
 import styles from './index.module.scss';
 import React, {useState} from 'react';
 
@@ -24,7 +24,7 @@ export const StatusModal = ({onClose, onSubmit}) => {
                             <option value="">Выберите статус</option>
                             {DOCUMENT_STATUSES_NAMES.map((option: DOCUMENT_STATUSES) => (
                                 <option key={option} value={option}>
-                                    {DOCUMENT_STATUSES[option]}
+                                    {DOCUMENT_STATUSES_TRANSLATER[option]}
                                 </option>
                             ))}
                         </select>
