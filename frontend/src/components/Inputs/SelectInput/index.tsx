@@ -18,12 +18,18 @@ export const SelectInput = ({title, formik, fieldName, options}: TSelectInputPro
                     id={fieldName}
                     className={styles.input}
                 >
-                    <option value="">Все организации</option>
-                    {ORGANIZATION.map(org => (
-                        <option key={org} value={org}>
-                            {org}
-                        </option>
-                    ))}
+                    <option value="">Значение не выбрано</option>
+                    {!options
+                        ? ORGANIZATION.map(org => (
+                              <option key={org} value={org}>
+                                  {org}
+                              </option>
+                          ))
+                        : options.map(val => (
+                              <option key={val.value} value={val.value}>
+                                  {val.text}
+                              </option>
+                          ))}
                 </select>
             </div>
         );

@@ -11,17 +11,29 @@ import {trpc} from '../../lib/trpc';
 import {CustomLoader} from '../../components/customLoader';
 import {ShowError, ShowSuccess} from '../../lib/notify';
 import {useNavigate} from 'react-router-dom';
-import {getAllDocumentRoute, getDocumentRoute} from '../../lib/routes';
+import {getAllDocumentRoute, getDocumentRoute, getSignInRoute} from '../../lib/routes';
 import {FileInput} from '../../components/Inputs/FileInput';
 import {useState} from 'react';
 import axios from 'axios';
+
+export const toSign = () => {
+    let navigate = useNavigate();
+    navigate(getSignInRoute());
+    return null;
+};
 
 export const CreateDocumentPage = () => {
     const [file, setFile] = useState<HTMLInputElement>();
 
     let navigate = useNavigate();
 
+    const {data, error, isError, isLoading} = trpc.getMe.useQuery();
+
     const createDocument = trpc.createDocument.useMutation();
+
+    if ((isError && error.message === 'Пользователь не авторизован') || (!isLoading && !data?.me)) {
+        navigate(getSignInRoute());
+    }
 
     const formik = useFormik({
         initialValues: {
@@ -68,42 +80,48 @@ export const CreateDocumentPage = () => {
 
     return (
         <div className={styles.container}>
-            <div className={styles.header}>
-                <h1>Создание нового документа</h1>
-                <button onClick={() => navigate(getAllDocumentRoute())} className={styles.cancelButton}>
-                    Отмена
-                </button>
-            </div>
-            <form
-                onSubmit={e => {
-                    e.preventDefault();
-                    formik.handleSubmit();
-                }}
-                className={styles.form}
-            >
-                <Input title="Заголовок прикрепляемого документа:" formik={formik} fieldName="title" />
+            {!isLoading && (
+                <div>
+                    <div className={styles.header}>
+                        <h1>Создание новой заявки</h1>
+                        <button onClick={() => navigate(getAllDocumentRoute())} className={styles.cancelButton}>
+                            Отмена
+                        </button>
+                    </div>
+                    <form
+                        onSubmit={e => {
+                            e.preventDefault();
+                            formik.handleSubmit();
+                        }}
+                        className={styles.form}
+                    >
+                        <Input title="Заголовок прикрепляемого документа:" formik={formik} fieldName="title" />
 
-                <DateInput title="Дата документа:" formik={formik} fieldName="documentDate" />
+                        <DateInput title="Дата документа:" formik={formik} fieldName="documentDate" />
 
-                <FIOInput title="Фамилия Имя Отчество заявителя:" formik={formik} fieldName="customer" />
+                        <FIOInput title="Фамилия Имя Отчество заявителя:" formik={formik} fieldName="customer" />
 
-                <SelectInput
-                    title="Организация заявителя"
-                    formik={formik}
-                    fieldName="organization"
-                />
+                        <SelectInput title="Организация заявителя" formik={formik} fieldName="organization" />
 
-                <TextAreaInput
-                    title="Введите дополнительные комментарии, которые могут пригодится:"
-                    formik={formik}
-                    fieldName="comment"
-                />
+                        <TextAreaInput
+                            title="Введите дополнительные комментарии, которые могут пригодится:"
+                            formik={formik}
+                            fieldName="comment"
+                        />
 
-                <FileInput title="Прикрепите скан документа в формате PDF:" setFile={setFile} fieldName="fileInput" />
+                        <FileInput
+                            title="Прикрепите скан документа в формате PDF:"
+                            setFile={setFile}
+                            fieldName="fileInput"
+                        />
 
-                <button type="submit">Отправить документ на согласование</button>
-            </form>
-            {formik.isSubmitting && <CustomLoader />}
+                        <button className={styles.submitButton} type="submit">
+                            Отправить документ на согласование
+                        </button>
+                    </form>
+                </div>
+            )}
+            {(formik.isSubmitting || isLoading) && <CustomLoader />}
         </div>
     );
 };

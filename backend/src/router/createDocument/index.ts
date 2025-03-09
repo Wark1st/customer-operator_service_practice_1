@@ -6,6 +6,9 @@ export const createDocumentTrpcRoute = trpc.procedure
   .input(zCreateDocumentTrpcValidation)
   .mutation(async ({ ctx, input }) => {
     try {
+      if (!ctx.me) {
+        throw new Error("Пользователь не авторизован");
+      }
       const document = await ctx.prisma.document.create({
         data: {
           createdDocument: ctx.me?.FIO || "не указано",

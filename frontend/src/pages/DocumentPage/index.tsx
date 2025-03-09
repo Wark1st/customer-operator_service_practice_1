@@ -1,12 +1,11 @@
 import styles from './index.module.scss';
 import {useNavigate, useParams} from 'react-router-dom';
 import {trpc} from '../../lib/trpc';
-import {Notyf} from 'notyf';
 import {getFullDate} from '../../utls/formatDate';
 import {InfoItem} from '../../components/InfoItem';
 import {StatusElement} from '../../components/statusElement';
 import {CustomLoader} from '../../components/customLoader';
-import {getAllDocumentRoute} from '../../lib/routes';
+import {getAllDocumentRoute, getSignInRoute} from '../../lib/routes';
 import {DOCUMENT_STATUSES, POSITIONS} from '../../lib/enums';
 import {useState} from 'react';
 import {StatusModal} from '../../components/StatusModal';
@@ -26,6 +25,9 @@ export const DocumentPage = props => {
 
     if (isError) {
         ShowError(`Ошибка загрузки: ${error}`);
+        if (error.message === 'Пользователь не авторизован') {
+            navigate(getSignInRoute());
+        }
     }
 
     return (
@@ -45,13 +47,6 @@ export const DocumentPage = props => {
                                       Изменить статус
                                   </button>
                               )}
-                        {/* {isLoadingMe || isErrorMe
-                            ? null
-                            : dataMe.me.position === POSITIONS.CLIENT && (
-                                  <button onClick={() => setIsModalOpen(true)} className={styles.cancelButton}>
-                                      Изменить статус
-                                  </button>
-                              )} */}
                         <button onClick={() => navigate(getAllDocumentRoute())} className={styles.cancelButton}>
                             Отмена
                         </button>

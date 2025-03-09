@@ -26,7 +26,6 @@ export const SignUpPage = () => {
                 ShowSuccess('Пользователь успешно зарегистрирован');
                 formik.resetForm();
             } catch (e) {
-                console.log(e);
                 ShowError(`При регистрации пользователя произошла ошибка: ${String(e).split(': ')[1]}`);
             }
         },

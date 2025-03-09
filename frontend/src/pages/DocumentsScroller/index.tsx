@@ -3,16 +3,19 @@ import {getDocuments, queryManager} from '../../lib/network';
 import {TDocument, TDocuments, TFilterType} from '../../lib/types';
 import {trpc} from '../../lib/trpc';
 import {Notyf} from 'notyf';
-import {Link} from 'react-router-dom';
+import {Link, useNavigate} from 'react-router-dom';
 import styles from './index.module.scss';
 import {CustomLoader} from '../../components/customLoader';
 import {getFullDate} from '../../utls/formatDate';
 import {StatusElement} from '../../components/statusElement';
 import {FilterPanel} from '../../components/FilterPanel';
 import {Seacher} from '../../components/Seacher';
+import {getSignInRoute} from '../../lib/routes';
 
 export const DocumentsScroller = props => {
     const notyf = new Notyf();
+
+    const navigate = useNavigate();
 
     const [filters, setFilters] = useState<TFilterType>({
         search: '',
@@ -25,21 +28,21 @@ export const DocumentsScroller = props => {
     const {data, error, isLoading, isError} = trpc.getDocs.useQuery(filters);
 
     if (isError) {
-        notyf.error(`Ошибка загрузки: ${error}`);
+        notyf.error(`Ошибка загрузки: ${error.message}`);
+        if (error.message === 'Пользователь не авторизован') {
+            navigate(getSignInRoute());
+        }
     }
-    console.log(data);
 
     return (
         <div className={styles.container}>
             <Seacher
                 onSearch={search => {
                     setFilters({...filters, search});
-                    console.log(search, filters);
                 }}
             />
             <FilterPanel
                 onApplyFilters={filt => {
-                    console.log(filt);
                     setFilters(filt);
                 }}
             />

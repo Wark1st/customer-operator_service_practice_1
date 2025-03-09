@@ -31,13 +31,11 @@ void (async () => {
     const upload = multer({ storage });
 
     expressApp.post("/uploadFile", upload.single("file"), (req, res) => {
-      console.log(req.file);
       res.send({ myResponse: "File uploaded successfully" });
     });
 
     expressApp.get("/getFile/:docId", (req, res) => {
       try {
-        console.log(path.resolve(`tmp/uploads/${req.params.docId}.pdf`));
         res.sendFile(path.resolve(`tmp/uploads/${req.params.docId}.pdf`));
       } catch {
         throw new Error("Файл не найден");

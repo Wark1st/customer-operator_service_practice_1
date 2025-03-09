@@ -9,13 +9,16 @@ export const getDocumentTRPCRoute = trpc.procedure
     })
   )
   .query(async ({ ctx, input }) => {
+    if (!ctx.me) {
+      throw new Error("Пользователь не авторизован");
+    }
     const document = await ctx.prisma.document.findUnique({
       where: {
         id: input.docId,
       },
     });
-    if (isNull(document)){
+    if (isNull(document)) {
       throw new Error(`Документ ${input.docId} не найден`);
     }
-    return document
+    return document;
   });

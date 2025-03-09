@@ -18,15 +18,17 @@ export const Layout = () => {
         <div>
             <div className={styles.topBar}>
                 <div className={styles.leftSection}>
-                    <Link to={getAllDocumentRoute()} className={styles.navLink}>
-                        Все документы
-                    </Link>
+                    {isLoading || isFetching || isError ? null : data.me ? (
+                        <Link to={getAllDocumentRoute()} className={styles.navLink}>
+                            Все документы
+                        </Link>
+                    ) : null}
                     {isLoading || isFetching || isError
                         ? null
                         : data.me &&
                           data.me.position !== POSITIONS.OFFICER && (
                               <Link to={getCreateDocumentRoute()} className={styles.navLink}>
-                                  Создать документ
+                                  Создать заявку
                               </Link>
                           )}
                 </div>
@@ -52,49 +54,3 @@ export const Layout = () => {
         </div>
     );
 };
-// return (
-//     <div>
-//         <p>
-//             <b>Какой-то текст написан</b>
-//         </p>
-//         <ul>
-//             {isLoading || isFetching || isError ? null : data.me ? (
-//                 <>
-//                     <li>
-//                         <Link to={getSignOutRoute()}>Log Out ({data.me.login})</Link>
-//                     </li>
-//                 </>
-//             ) : (
-//                 <>
-//                     <li>
-//                         <Link to={getSignUpRoute()}>Sign Up</Link>
-//                     </li>
-//                     <li>
-//                         <Link to={getSignInRoute()}>Sign In</Link>
-//                     </li>
-//                 </>
-//             )}
-//         </ul>
-//         <hr />
-//         <table>
-//             <tr>
-//                 <td>
-//                     <ul>
-//                         <li>
-//                             <Link to={getAllDocumentRoute()}>Все документы</Link>
-//                         </li>
-//                         <li>
-//                             <Link to={getCreateDocumentRoute()}>Создать документ</Link>
-//                         </li>
-//                     </ul>
-//                 </td>
-//                 <td>
-//                     <div>
-//                         <Outlet />
-//                     </div>
-//                 </td>
-//             </tr>
-//         </table>
-//         {isLoading && <CustomLoader />}
-//     </div>
-// );

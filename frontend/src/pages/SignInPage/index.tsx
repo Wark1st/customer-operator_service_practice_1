@@ -28,7 +28,6 @@ export const SignInPage = () => {
                 void trpcUtils.invalidate();
                 navigate(getAllDocumentRoute());
             } catch (e) {
-                console.log(e);
                 ShowError(`${String(e).split(': ')[1]}`);
             }
         },

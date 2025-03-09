@@ -17,7 +17,6 @@ export const signInTrpcRoute = trpc.procedure
         password: getPasswordHash(input.password),
       },
     });
-    console.log(user);
     if (!user) {
       throw new Error("Неверный пользователь или пароль");
     }

@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { trpc } from "../../lib/trpc";
 import { isEmpty } from "lodash";
+import { POSITIONS } from "../../utils/types";
+import { type User } from "@prisma/client";
 
 const getFilters = (input: Record<string, any>) => {
   const filters: Record<string, any> = {};
@@ -10,6 +12,13 @@ const getFilters = (input: Record<string, any>) => {
     }
   });
   return filters;
+};
+//@ts-ignore
+const getUserFilter = (me) => {
+  if (me.position !== POSITIONS.OFFICER) {
+    return { createdDocument: me?.FIO };
+  }
+  return null;
 };
 
 export const getDocumentsTRPCRoute = trpc.procedure
@@ -23,8 +32,10 @@ export const getDocumentsTRPCRoute = trpc.procedure
     })
   )
   .query(async ({ ctx, input }) => {
+    if (!ctx.me) {
+      throw new Error("Пользователь не авторизован");
+    }
     const { search, ...filters } = input;
-    console.log(search, filters);
     const documents = await ctx.prisma.document.findMany({
       select: {
         id: true,
@@ -38,12 +49,16 @@ export const getDocumentsTRPCRoute = trpc.procedure
         organization: true,
       },
       where: isEmpty(search)
-        ? getFilters(input)
+        ? {
+            ...getUserFilter(ctx.me),
+            ...getFilters(input),
+          }
         : {
             title: {
               search: input.search,
             },
             ...filters,
+            ...getUserFilter(ctx.me),
           },
       orderBy: {
         createReqAt: "desc",

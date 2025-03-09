@@ -13,7 +13,6 @@ export const FilterPanel = ({onApplyFilters}) => {
     });
 
     const handleInputChange = e => {
-        console.log(e);
         const {name, value} = e.target;
         if (name !== 'documentDate'){
             setFilters(prev => ({...prev, [name]: value}));
@@ -23,7 +22,6 @@ export const FilterPanel = ({onApplyFilters}) => {
     };
 
     const handleApply = () => {
-        console.log('inFilt', filters);
         onApplyFilters(filters);
         setIsOpen(false);
     };
